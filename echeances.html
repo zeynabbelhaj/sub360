@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-<title>Sub360 · Tableau de bord</title>
+<title>Sub360 Échéances</title>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap">
 <style>
@@ -79,8 +79,7 @@ class Component extends DCLogic {
         const y = window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
         const prev = this._lastY == null ? 0 : this._lastY;
         this._lastY = y;
-        // le menu se réduit une seule fois en quittant le haut de page ; il ne se rouvre que via la flèche
-        if (y > 64 && prev <= 64 && !this.state.collapsed) this.setState({ collapsed: true });
+        // le menu latéral ne change plus d’état au défilement : seule la flèche l’ouvre ou le ferme
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
@@ -101,7 +100,7 @@ class Component extends DCLogic {
     const accentRgb = ((n) => ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255))(parseInt(accent.replace('#', ''), 16));
     const collapsed = !!this.state.collapsed;
     const a2 = TH.c2 || this.props.accent2 || '#3ADAFD';
-    const PAGES = { dash: 'index.html', subs: 'abonnements.html', ech: 'echeances.html', dem: 'demandes.html', cal: 'calendrier.html', val: 'validations.html', dbl: 'doublons.html', col: 'collaborateurs.html', ent1: 'entites.html', dep1: 'departements.html', bud1: 'budgets.html' };
+    const PAGES = { dash: 'index.html', subs: 'abonnements.html', ech: 'echeances.html', dem: 'demandes.html', cal: 'calendrier.html', val: 'validations.html', dbl: 'doublons.html', col: 'collaborateurs.html', ent1: 'entites.html', dep1: 'departements.html', bud1: 'budgets.html', ess: 'essais.html', res: 'resiliations.html', dcn: 'decisions.html', cam: 'campagnes.html', eco: 'economies.html', dom: 'domaines.html' };
     // la navigation n'a lieu que sur le site déployé (page de premier niveau), pas dans l'aperçu du canvas
     const go = (href) => { try { if (window.top === window.self) window.location.href = href; } catch (x) {} };
     const CURRENT = 'ech';
@@ -113,7 +112,10 @@ class Component extends DCLogic {
         ['Demandes', ['M3 17h4l5 2 7-3a2 2 0 0 0-2-3.5l-4 1', 'M7 17v-6', 'M15 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z'], PAGES.dem, 'dem'],
         ['Calendrier', ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z', 'M8 3v4M16 3v4M3 10h18', 'M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01'], PAGES.cal, 'cal'],
         ['Validations', ['M9 3h6v3H9Z', 'M7 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1', 'm9 14 2 2 4-4'], PAGES.val, 'val'],
-        ['Doublons', ['M9 9h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z', 'M15 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'], PAGES.dbl, 'dbl']
+        ['Doublons', ['M9 9h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z', 'M15 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'], PAGES.dbl, 'dbl'],
+        ['Périodes d’essai', ['M6 2h12', 'M6 22h12', 'M6 2v4a6 6 0 0 0 3 5 6 6 0 0 1-3 5v4', 'M18 2v4a6 6 0 0 1-3 5 6 6 0 0 0 3 5v4'], PAGES.ess, 'ess'],
+        ['Résiliations', ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z', 'm15 9-6 6', 'm9 9 6 6'], PAGES.res, 'res'],
+        ['Décisions en attente', ['M9 6h11', 'M9 12h11', 'M9 18h11', 'M3 6l1 1 2-2', 'M3 12l1 1 2-2', 'M3 18l1 1 2-2'], PAGES.dcn, 'dcn']
       ] },
       { k: 'con', label: 'Contrats', ic: ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z', 'M14 3v5h5', 'M10 13a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z', 'm13.5 14.5 1.5 1.5'], kids: [
         ['Recherche dans les contrats', ['M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z', 'M14 3v5h5', 'M10 13a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z', 'm13.5 14.5 1.5 1.5']]
@@ -128,12 +130,16 @@ class Component extends DCLogic {
         ['Collaborateurs', ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1'], PAGES.col, 'col'],
         ['Budgets', ['M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z', 'M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z', 'M6 12h.01M18 12h.01'], PAGES.bud1, 'bud']
       ] },
+      { k: 'opt', label: 'Optimisation', ic: ['M3 17l6-6 4 4 8-8', 'M14 7h7v7'], kids: [
+        ['Campagnes', ['M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1Z', 'M18 8a4 4 0 0 1 0 8'], PAGES.cam, 'cam'],
+        ['Économies', ['M12 3v18', 'M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H6'], PAGES.eco, 'eco']
+      ] },
       { k: 'adm', label: 'Administration', ic: ['M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12', 'M16 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z', 'M10 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z', 'M18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z'], kids: [
         ['Utilisateurs', ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M2 21a7 7 0 0 1 14 0', 'M19 8v6M16 11h6']],
         ['Rôles', ['M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z', 'm9 12 2 2 4-4']],
         ['Délégations', ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M2 21a7 7 0 0 1 11-5.7', 'M16 17h6m0 0-2.5-2.5M22 17l-2.5 2.5']],
         ['Clauses à surveiller', ['M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z', 'M12 8v5', 'M12 16.5h.01']],
-        ['Statuts et types', ['M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z', 'M8 8h.01']],
+        ['Domaines autorisés', ['M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8'], PAGES.dom, 'dom'],
         ['Taux de change', ['M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z', 'M16 8.5A6 6 0 1 1 8.5 16', 'M9 8v4']],
         ['Piste d’audit', ['M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z', 'M8 8h8M8 12h8M8 16h5']]
       ] }
