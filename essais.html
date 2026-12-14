@@ -113,7 +113,7 @@ class Component extends DCLogic {
     const accentRgb = ((n) => ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255))(parseInt(accent.replace('#', ''), 16));
     const collapsed = !!this.state.collapsed;
     const a2 = TH.c2 || this.props.accent2 || '#3ADAFD';
-    const PAGES = { dash: 'index.html', subs: 'abonnements.html', ech: 'echeances.html', dem: 'demandes.html', cal: 'calendrier.html', val: 'validations.html', dbl: 'doublons.html', col: 'collaborateurs.html', ent1: 'entites.html', dep1: 'departements.html', bud1: 'budgets.html', ess: 'essais.html', res: 'resiliations.html', dcn: 'decisions.html', cam: 'campagnes.html', eco: 'economies.html', dom: 'domaines.html' };
+    const PAGES = { dash: 'dashboard.html', subs: 'abonnements.html', ech: 'echeances.html', dem: 'demandes.html', cal: 'calendrier.html', val: 'validations.html', dbl: 'doublons.html', col: 'collaborateurs.html', ent1: 'entites.html', dep1: 'departements.html', bud1: 'budgets.html', ess: 'essais.html', res: 'resiliations.html', dcn: 'decisions.html', cam: 'campagnes.html', eco: 'economies.html', dom: 'domaines.html' };
     // la navigation n'a lieu que sur le site déployé (page de premier niveau), pas dans l'aperçu du canvas
     const go = (href) => { try { if (window.top === window.self) window.location.href = href; } catch (x) {} };
     const CURRENT = 'ess';
